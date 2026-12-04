@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>つり角度と張力｜玉掛けPASS 無料サンプル</title>
+  <style>
+    :root { color-scheme: light; background: #f4f6f3; color: #1d2b23; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 1rem/1.75 system-ui, "Yu Gothic", sans-serif; }
+    main { width: min(100% - 2rem, 43rem); margin: 0 auto; padding: 2rem 0 3rem; }
+    h1, h2, legend { line-height: 1.45; }
+    h1 { font-size: clamp(1.7rem, 5vw, 2.4rem); margin: 0; }
+    h2 { font-size: 1.25rem; margin-top: 0; }
+    header p { margin: 0 0 .55rem; }
+    header p:last-child { margin-top: .55rem; }
+    section, form { padding: clamp(1rem, 4vw, 1.7rem); border: 1px solid #cdd8ce; border-radius: 1rem; background: #fff; margin: 1.25rem 0; }
+    p, dl { margin: .65rem 0; }
+    dt { font-weight: 700; }
+    dd { margin: 0 0 .65rem 0; }
+    .example { background: #eaf4ed; border-left: .25rem solid #326650; padding: .75rem; }
+    .note { color: #48574e; font-size: .94rem; }
+    fieldset { min-inline-size: 0; border: 0; padding: 0; margin: 0 0 1.25rem; }
+    legend { font-weight: 650; padding: 0; margin-bottom: .5rem; }
+    .choices, .actions { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+    label, button { min-height: 2.75rem; padding: .35rem .8rem; border-radius: .55rem; border: 1px solid #658473; }
+    label { display: inline-flex; align-items: center; gap: .35rem; cursor: pointer; }
+    label:has(input:checked) { background: #e0f0e6; border-color: #174b36; }
+    input { accent-color: #225a43; }
+    button { font: inherit; font-weight: 650; cursor: pointer; color: #1d2b23; background: #fff; }
+    button[type="submit"] { background: #225a43; border-color: #225a43; color: #fff; }
+    button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid #a86100; outline-offset: 3px; }
+    .result { padding: .5rem .65rem; border-radius: .5rem; background: #f4f6f3; }
+    .result p { margin: .2rem 0; }
+    .result strong { color: #174b36; }
+    .result[data-correct="false"] strong { color: #8d321e; }
+    #score { font-weight: 700; margin-bottom: 0; }
+    #score:empty { display: none; }
+    a { color: #195a3f; overflow-wrap: anywhere; }
+    footer { padding-top: .3rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p>玉掛けPASS　無料サンプル</p>
+      <h1>つり角度と張力</h1>
+      <p>ロープの開き方で、1本にかかる力がどう変わるかを、3問で確かめます。</p>
+    </header>
+
+    <section aria-labelledby="lesson">
+      <h2 id="lesson">同じ荷を左右対称な2本でつるモデル</h2>
+      <dl>
+        <dt>つり角度（つりかくど）</dt>
+        <dd>左右2本のロープの間の角度です。</dd>
+        <dt>張力（ちょうりょく）</dt>
+        <dd>ロープを長さ方向に引っ張る力です。</dd>
+      </dl>
+      <p>荷が静止し、左右が同じ角度のとき、1本ずつの力のうち上向きの成分が荷を支えます。ロープが横に開くほど、その上向きの力を保つために、1本にかかる張力が大きくなります。</p>
+      <p class="example"><strong>たとえば90°では約1.4倍。</strong> 同じ荷をつる学習モデルで、つり角度0°を基準としたときの、ロープ1本あたりの比較です。</p>
+      <p class="note">有資格者の監修前の学習サンプルです。現場での作業方法や用具の選び方は、技能講習、職場の作業手順、用具の取扱説明書に従ってください。</p>
+    </section>
+
+    <form id="quiz" aria-labelledby="practice">
+      <h2 id="practice">○×問題を解く</h2>
+      <noscript><p>採点にはJavaScriptが必要です。解答はクリックで開ける「答えを見て復習する」にあります。</p></noscript>
+      <fieldset data-answer="false">
+        <legend>1. 片側のロープと鉛直方向の間の角度を、つり角度と呼ぶ。</legend>
+        <div class="choices">
+          <label><input type="radio" name="angle" value="true" required> ○ 正しい</label>
+          <label><input type="radio" name="angle" value="false"> × 誤り</label>
+        </div>
+        <div class="result" hidden><p><strong>答えは×。</strong> つり角度は、左右2本のロープの間の角度です。</p></div>
+      </fieldset>
+      <fieldset data-answer="true">
+        <legend>2. 同じ荷を左右対称な2本でつるモデルでは、つり角度が大きくなるほど1本にかかる張力が大きくなる。</legend>
+        <div class="choices">
+          <label><input type="radio" name="tension" value="true" required> ○ 正しい</label>
+          <label><input type="radio" name="tension" value="false"> × 誤り</label>
+        </div>
+        <div class="result" hidden><p><strong>答えは○。</strong> ロープが横に開くと、同じ上向きの力を得るために張力が増えます。</p></div>
+      </fieldset>
+      <fieldset data-answer="true">
+        <legend>3. このモデルでつり角度が90°のとき、ロープ1本にかかる力は、0°のときの約1.4倍になる。</legend>
+        <div class="choices">
+          <label><input type="radio" name="ratio" value="true" required> ○ 正しい</label>
+          <label><input type="radio" name="ratio" value="false"> × 誤り</label>
+        </div>
+        <div class="result" hidden><p><strong>答えは○。</strong> 90°の張力係数は約1.41です。比較の基準は、0°のときのロープ1本の張力です。</p></div>
+      </fieldset>
+      <div class="actions">
+        <button type="submit">採点する</button>
+        <button type="reset">最初から解き直す</button>
+      </div>
+      <p id="score" role="status"></p>
+    </form>
+
+    <details>
+      <summary>答えを見て復習する</summary>
+      <p>1は×、2は○、3は○。つり角度は2本の間の角度です。同じ荷なら角度が大きいほど1本の張力も増え、90°では0°の約1.41倍です。</p>
+    </details>
+
+    <footer class="note">
+      <p>根拠資料　厚生労働省 <a href="https://www.mhlw.go.jp/content/11300000/001513163.pdf#page=99">小型移動式クレーン運転技能講習 補助教材「張力係数」</a>。</p>
+      <p>問題を続ける　<a href="https://play.google.com/store/apps/details?id=jp.tamakakepass.app&amp;hl=ja">Android版の玉掛けPASSを開く</a>。</p>
+    </footer>
+  </main>
+  <script>
+    const quiz = document.querySelector('#quiz');
+    const questions = [...quiz.querySelectorAll('fieldset')];
+    const score = document.querySelector('#score');
+    const clearFeedback = () => {
+      score.textContent = '';
+      for (const question of questions) {
+        const feedback = question.querySelector('.result');
+        feedback.hidden = true;
+        delete feedback.dataset.correct;
+      }
+    };
+    quiz.addEventListener('submit', (event) => {
+      event.preventDefault();
+      let correct = 0;
+      for (const question of questions) {
+        const selected = question.querySelector('input:checked');
+        const matches = selected.value === question.dataset.answer;
+        const feedback = question.querySelector('.result');
+        correct += Number(matches);
+        feedback.dataset.correct = String(matches);
+        feedback.hidden = false;
+      }
+      score.textContent = `${questions.length}問中${correct}問正解。各問題の解説を確認できます。`;
+    });
+    quiz.addEventListener('change', clearFeedback);
+    quiz.addEventListener('reset', clearFeedback);
+  </script>
+</body>
+</html>
