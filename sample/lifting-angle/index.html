@@ -36,7 +36,7 @@
     .result strong { color: #174b36; }
     .result[data-correct="false"] strong { color: #8d321e; }
     #score { font-weight: 700; margin-bottom: 0; }
-    #score:empty { display: none; }
+    #score:empty { margin-top: 0; }
     a { color: #195a3f; overflow-wrap: anywhere; }
     footer { padding-top: .3rem; }
   </style>
@@ -93,7 +93,7 @@
         <button type="submit">採点する</button>
         <button type="reset">最初から解き直す</button>
       </div>
-      <p id="score" role="status"></p>
+      <p id="score" role="status" aria-atomic="true"></p>
     </form>
 
     <details>
